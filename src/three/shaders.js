@@ -65,12 +65,12 @@ export const sphereVertex = /* glsl */ `
 
   void main(){
     vec3 pos = position;
-    float t = uTime * 0.22;
-    // layered flowing noise for organic morph
-    float n  = snoise(pos * 1.1 + vec3(0.0, t, 0.0));
-    n += 0.5  * snoise(pos * 2.3 + vec3(t * 0.7, 0.0, t * 0.4));
-    n += 0.25 * snoise(pos * 4.6 - vec3(t * 0.5));
-    float disp = n * (uAmp + uScroll * 0.25);
+    float t = uTime * 0.18;
+    // layered flowing noise — smoother, more liquid morph (less spiky)
+    float n  = snoise(pos * 0.95 + vec3(0.0, t, 0.0));
+    n += 0.45 * snoise(pos * 2.0 + vec3(t * 0.6, 0.0, t * 0.35));
+    n += 0.12 * snoise(pos * 3.8 - vec3(t * 0.5));
+    float disp = n * (uAmp + uScroll * 0.22);
     vec3 displaced = pos + normal * disp;
     vDisp = disp;
 
@@ -92,17 +92,24 @@ export const sphereFragment = /* glsl */ `
   void main(){
     vec3 N = normalize(vNormal);
     vec3 V = normalize(vViewPos);
-    float fres = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 2.6);
 
-    vec3 deep   = vec3(0.02, 0.02, 0.03);     // near-black core
-    vec3 red    = vec3(1.0, 0.0, 0.235);      // accent
-    vec3 white  = vec3(0.95, 0.95, 1.0);
+    // Premium dark liquid-chrome: graphite body, crisp silver rim,
+    // and only a whisper of deep restrained crimson in the crests.
+    vec3 deep  = vec3(0.012, 0.012, 0.016);   // near-black graphite core
+    vec3 steel = vec3(0.205, 0.215, 0.255);   // cool brushed-metal mid
+    vec3 rim   = vec3(0.82, 0.84, 0.92);      // cool silver fresnel rim
+    vec3 ember = vec3(0.42, 0.015, 0.085);    // deep, desaturated crimson
 
-    // displacement crests glow red, edges rim white
-    float crest = smoothstep(-0.05, 0.35, vDisp);
-    vec3 col = mix(deep, red, crest * 0.9);
-    col = mix(col, white, fres * 0.85);
-    col += red * fres * 0.4;
+    float crest = smoothstep(-0.10, 0.42, vDisp);
+    // metal body: deep core climbing to brushed steel on the crests
+    vec3 col = mix(deep, steel, crest * 0.55);
+    // restrained ember undertone, only where the form swells
+    col = mix(col, ember, crest * 0.20);
+    // the chrome highlight — a clean cool rim, this sells the premium look
+    col = mix(col, rim, fres * 0.92);
+    // a faint warm kiss on the very edge, extremely subtle
+    col += ember * fres * 0.10;
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -143,7 +150,7 @@ export const pointsFragment = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     if(d > 0.5) discard;
     float soft = smoothstep(0.5, 0.0, d);
-    vec3 col = mix(vec3(0.7), vec3(1.0, 0.0, 0.235), vAccent);
-    gl_FragColor = vec4(col, soft * vAlpha * (vAccent > 0.5 ? 0.9 : 0.4));
+    vec3 col = mix(vec3(0.58, 0.59, 0.64), vec3(0.45, 0.03, 0.10), vAccent);
+    gl_FragColor = vec4(col, soft * vAlpha * (vAccent > 0.5 ? 0.45 : 0.30));
   }
 `;

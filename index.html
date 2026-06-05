@@ -122,6 +122,26 @@
         <div class="systems__grid" data-capabilities></div>
       </section>
 
+      <!-- SHOWREEL / CINEMATIC BREAK (scroll-scrubbed) -->
+      <section class="showreel" aria-label="Cinematic showreel" data-showreel>
+        <div class="showreel__frame" data-showreel-frame>
+          <video
+            class="showreel__video"
+            muted
+            playsinline
+            preload="auto"
+            data-showreel-video
+          >
+            <source src="/showreel.mp4" type="video/mp4" />
+          </video>
+          <div class="showreel__veil" aria-hidden="true"></div>
+          <div class="showreel__caption mono">
+            <span class="showreel__caption-l"><span class="status-dot"></span>SIGNAL // ACTIVE</span>
+            <span class="showreel__caption-r">PRECISION · SYSTEMS · MOTION</span>
+          </div>
+        </div>
+      </section>
+
       <!-- EXPERIENCE / FIELD LOG -->
       <section class="section fieldlog" id="experience" data-section="03">
         <div class="section__head">

@@ -190,6 +190,41 @@ function buildAnimations(lenis) {
     });
   });
 
+  // ---- Showreel: scroll-scrubbed video (seamless) ----
+  // Pin the framed clip and map scroll progress onto the video timeline so
+  // the footage advances as the user scrolls. The clip is encoded all-intra
+  // (every frame a keyframe) so every seek is instant — no stutter.
+  const reelVideo = $('[data-showreel-video]');
+  const reelFrame = $('[data-showreel-frame]');
+  if (reelVideo && reelFrame) {
+    reelVideo.pause();
+    const buildReel = () => {
+      const dur = reelVideo.duration;
+      if (!dur || !isFinite(dur)) return;
+      gsap.fromTo(
+        reelVideo,
+        { currentTime: 0 },
+        {
+          currentTime: Math.max(0, dur - 0.05),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: reelFrame,
+            start: 'center center',
+            end: '+=160%',
+            scrub: 0.6,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+      ScrollTrigger.refresh();
+    };
+    if (reelVideo.readyState >= 1) buildReel();
+    else reelVideo.addEventListener('loadedmetadata', buildReel, { once: true });
+  }
+
   // ---- About lead word-by-word ----
   const lead = $('[data-split-lines]');
   if (lead) {

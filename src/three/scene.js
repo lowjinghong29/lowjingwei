@@ -40,7 +40,7 @@ export function initScene(canvas) {
   const sphereGeo = new THREE.IcosahedronGeometry(1.55, detail >= 180 ? 64 : 40);
   const sphereUniforms = {
     uTime: { value: 0 },
-    uAmp: { value: 0.34 },
+    uAmp: { value: 0.30 },
     uScroll: { value: 0 },
   };
   const sphereMat = new THREE.ShaderMaterial({
@@ -51,14 +51,14 @@ export function initScene(canvas) {
   const sphere = new THREE.Mesh(sphereGeo, sphereMat);
   group.add(sphere);
 
-  // faint wireframe shell for depth
+  // whisper-faint wireframe shell — just a hint of depth, not a cage
   const shell = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.95, 2),
+    new THREE.IcosahedronGeometry(2.05, 1),
     new THREE.MeshBasicMaterial({
-      color: 0x1a1a20,
+      color: 0x101015,
       wireframe: true,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.12,
     })
   );
   group.add(shell);
@@ -112,14 +112,21 @@ export function initScene(canvas) {
 
   function layout() {
     // shift centerpiece toward the right on wide screens (kvs-style);
-    // on mobile, sit it high as a crown above the name.
+    // on tablet + mobile, sit it high as a crown above the name so it
+    // never overlaps the headline.
     const w = window.innerWidth;
     const wide = w > 900;
     const mobile = w < 768;
-    group.position.x = wide ? 1.9 : 0;
-    group.position.y = wide ? 0.2 : mobile ? 2.7 : 0.6;
-    const s = wide ? 1 : mobile ? 0.56 : 0.9;
-    group.scale.setScalar(s);
+    if (wide) {
+      group.position.x = 1.9;
+      group.position.y = 0.2;
+      group.scale.setScalar(1);
+    } else {
+      // crown above the name — tighter on phones, roomier on tablets
+      group.position.x = 0;
+      group.position.y = mobile ? 2.7 : 3.1;
+      group.scale.setScalar(mobile ? 0.56 : 0.82);
+    }
   }
   function isMobileNow() {
     return window.innerWidth < 768;
@@ -164,7 +171,7 @@ export function initScene(canvas) {
 
     // scroll: object recedes & shrinks slightly, halo drifts
     group.position.z = -scroll * 3.2;
-    sphereUniforms.uAmp.value = 0.34 + Math.min(Math.abs(vel) * 0.02, 0.25);
+    sphereUniforms.uAmp.value = 0.30 + Math.min(Math.abs(vel) * 0.018, 0.2);
 
     camera.position.x += (mouse.x * 0.4 - camera.position.x) * 0.04;
     camera.position.y += (-mouse.y * 0.3 - camera.position.y) * 0.04;

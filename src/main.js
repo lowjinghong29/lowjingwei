@@ -66,13 +66,40 @@ function boot() {
     onScroll: (progress, velocity) => {
       if (!scene) return;
       scene.setScroll(progress, velocity);
-      const op = Math.max(0.32, 1 - progress * 1.7);
-      canvas.style.opacity = String(op);
+      // Fade the sphere out as the hero scrolls away — measured in real
+      // viewport units (not page-progress) so it behaves the same on a
+      // short or tall page. On wide screens the sphere lives in the right
+      // margin, so we keep a faint ambient presence; on phones/tablets
+      // it's centred, so we fade to pure black for a clean content backdrop.
+      const wide = window.innerWidth > 900;
+      const floor = wide ? 0.22 : 0;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = progress * total;
+      const k = Math.min(scrolled / (window.innerHeight * 0.8), 1);
+      const op = 1 - k * (1 - floor);
+      canvas.style.opacity = op.toFixed(3);
     },
   });
 
   // 4. Cursor
   initCursor();
+
+  // 4b. Showreel — playback is scroll-scrubbed in scroll.js. Here we only
+  // make sure it's paused (scroll drives currentTime) and, under reduced
+  // motion, parked on its first frame as a static still.
+  const reel = document.querySelector('[data-showreel-video]');
+  if (reel) {
+    reel.pause();
+    if (reduced) {
+      const park = () => {
+        try {
+          reel.currentTime = 0.04;
+        } catch {}
+      };
+      if (reel.readyState >= 1) park();
+      else reel.addEventListener('loadedmetadata', park, { once: true });
+    }
+  }
 
   // 5. Preloader → reveal
   runPreloader(() => {
