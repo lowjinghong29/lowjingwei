@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta
+      name="description"
+      content="Low Jing Wei — Design Engineer. Electrical & electronics systems R&D, PLC, hydraulics, pneumatics. Moving toward medical technology."
+    />
+    <title>LOW JING WEI // DESIGN ENGINEER</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' fill='%23ff003c' text-anchor='middle'%3E%E2%96%9A%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== GLOBAL OVERLAYS ===== -->
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="cursor" data-cursor aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"></div>
+    </div>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" data-preloader>
+      <div class="preloader__inner">
+        <div class="preloader__top">
+          <span class="mono">SYSTEM BOOT</span>
+          <span class="mono" data-preload-pct>00</span>
+        </div>
+        <div class="preloader__log mono" data-preload-log></div>
+        <div class="preloader__bar"><span data-preload-bar></span></div>
+        <div class="preloader__id mono">LJW-OS // v1.0 — INITIALIZING SUBJECT PROFILE</div>
+      </div>
+    </div>
+
+    <!-- ===== HEADER / HUD ===== -->
+    <header class="hud hud--top">
+      <a href="#hero" class="hud__brand" data-magnetic>
+        <span class="hud__brand-mark">▚</span> LJW<span class="accent">_OS</span>
+      </a>
+      <nav class="hud__nav" data-nav></nav>
+      <button class="hud__menu mono" data-menu-toggle aria-label="Toggle navigation">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="hud hud--left mono" aria-hidden="true">
+      <span data-coords>LAT 3.2089 // LON 101.6700</span>
+    </div>
+    <div class="hud hud--right mono" aria-hidden="true">
+      <span class="status-dot"></span><span data-status>OPERATIONAL</span>
+    </div>
+
+    <!-- ===== MAIN ===== -->
+    <main data-scroll-container>
+      <!-- HERO -->
+      <section class="section hero" id="hero" data-section="00">
+        <div class="hero__grid">
+          <p class="hero__eyebrow mono reveal-line">
+            <span><span class="status-dot"></span>AVAILABLE FOR WORK — 2026</span>
+          </p>
+          <h1 class="hero__title" data-glitch-title>
+            <span class="hero__line"><span class="hero__word" data-word>LOW</span></span>
+            <span class="hero__line"><span class="hero__word" data-word>JING</span> <span class="hero__word hero__word--accent" data-word>WEI</span></span>
+          </h1>
+          <div class="hero__meta">
+            <p class="hero__role mono" data-scramble>DESIGN ENGINEER</p>
+            <span class="hero__sep"></span>
+            <p class="hero__disc mono">ELECTRICAL &amp; ELECTRONICS · SYSTEMS R&amp;D</p>
+          </div>
+          <p class="hero__tag reveal-line"><span>Engineering systems that teach, test and transmit — and a trajectory toward medical technology.</span></p>
+        </div>
+        <div class="hero__foot mono">
+          <span class="hero__foot-l">[ SCROLL ]</span>
+          <span class="hero__scroll"><i></i></span>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track" data-marquee>
+          <span>PLC</span><b>✶</b><span>HYDRAULICS</span><b>✶</b><span>PNEUMATICS</span><b>✶</b><span>QA / QC</span><b>✶</b><span>COMMISSIONING</span><b>✶</b><span>CONTROL SYSTEMS</span><b>✶</b><span>R&amp;D</span><b>✶</b>
+          <span>PLC</span><b>✶</b><span>HYDRAULICS</span><b>✶</b><span>PNEUMATICS</span><b>✶</b><span>QA / QC</span><b>✶</b><span>COMMISSIONING</span><b>✶</b><span>CONTROL SYSTEMS</span><b>✶</b><span>R&amp;D</span><b>✶</b>
+        </div>
+      </section>
+
+      <!-- ABOUT / DOSSIER -->
+      <section class="section about" id="about" data-section="01">
+        <div class="section__head">
+          <span class="section__n mono">01</span>
+          <h2 class="section__title" data-split>DOSSIER</h2>
+        </div>
+        <div class="about__body">
+          <p class="about__lead" data-split-lines></p>
+          <div class="about__cols" data-about-body></div>
+          <div class="about__panel" data-tilt>
+            <div class="about__panel-head mono">
+              <span>// TRAJECTORY</span><span class="accent">▶ ENGAGED</span>
+            </div>
+            <p class="about__panel-text" data-trajectory></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPABILITIES / SYSTEMS -->
+      <section class="section systems" id="capabilities" data-section="02">
+        <div class="section__head">
+          <span class="section__n mono">02</span>
+          <h2 class="section__title" data-split>SYSTEMS</h2>
+        </div>
+        <div class="systems__grid" data-capabilities></div>
+      </section>
+
+      <!-- EXPERIENCE / FIELD LOG -->
+      <section class="section fieldlog" id="experience" data-section="03">
+        <div class="section__head">
+          <span class="section__n mono">03</span>
+          <h2 class="section__title" data-split>FIELD LOG</h2>
+        </div>
+        <div class="fieldlog__list" data-experience></div>
+      </section>
+
+      <!-- EDUCATION / CREDENTIALS -->
+      <section class="section creds" id="education" data-section="04">
+        <div class="section__head">
+          <span class="section__n mono">04</span>
+          <h2 class="section__title" data-split>CREDENTIALS</h2>
+        </div>
+        <div class="creds__list" data-education></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact" data-section="05">
+        <div class="contact__inner">
+          <p class="contact__eyebrow mono">// 05 — OPEN CHANNEL</p>
+          <h2 class="contact__title" data-contact-title>LET'S BUILD<br />SOMETHING<span class="accent">.</span></h2>
+          <p class="contact__line" data-contact-line></p>
+          <a class="contact__mail" data-contact-mail data-magnetic href="#">—</a>
+          <div class="contact__meta mono" data-contact-meta></div>
+        </div>
+        <footer class="footer mono">
+          <span>© <span data-year></span> LOW JING WEI</span>
+          <span>LJW-OS // KUALA LUMPUR</span>
+          <span data-clock>--:--:--</span>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
